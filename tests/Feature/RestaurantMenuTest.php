@@ -151,6 +151,32 @@ class RestaurantMenuTest extends TestCase
         ])->assertRedirect(route('admin.menus.index'));
     }
 
+    public function test_database_seeder_does_not_overwrite_existing_data(): void
+    {
+        User::create([
+            'username' => 'admin',
+            'password' => Hash::make('custom-password'),
+        ]);
+        Menu::create([
+            'nama_menu' => 'Nasi Goreng Kampung',
+            'kategori' => 'Dessert',
+            'harga' => 99000,
+            'deskripsi' => 'Data produksi yang sudah ada.',
+        ]);
+
+        $this->seed(DatabaseSeeder::class);
+
+        $admin = User::where('username', 'admin')->firstOrFail();
+        $this->assertTrue(Hash::check('custom-password', $admin->password));
+        $this->assertDatabaseHas('menus', [
+            'nama_menu' => 'Nasi Goreng Kampung',
+            'kategori' => 'Dessert',
+            'harga' => 99000,
+            'deskripsi' => 'Data produksi yang sudah ada.',
+        ]);
+        $this->assertDatabaseCount('menus', 7);
+    }
+
     public function test_invalid_credentials_and_empty_menu_form_show_errors(): void
     {
         $this->createAdmin();

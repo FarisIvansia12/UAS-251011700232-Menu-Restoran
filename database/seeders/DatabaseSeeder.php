@@ -14,7 +14,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::updateOrCreate(['username' => 'admin'], [
+        User::firstOrCreate(['username' => 'admin'], [
             'password' => Hash::make('password'),
         ]);
 
@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
         ];
 
         foreach ($menus as $menu) {
-            Menu::updateOrCreate(['nama_menu' => $menu['nama_menu']], $menu);
+            Menu::firstOrCreate(['nama_menu' => $menu['nama_menu']], $menu);
         }
     }
 }
