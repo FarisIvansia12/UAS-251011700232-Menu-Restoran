@@ -6,8 +6,10 @@ use App\Models\Menu;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use RuntimeException;
 
 class MenuController extends Controller
 {
@@ -61,7 +63,7 @@ class MenuController extends Controller
     {
         $validated = $request->validate($this->rules(), $this->messages());
         $validated['gambar'] = $request->hasFile('gambar')
-            ? $request->file('gambar')->store('menus', 'public')
+            ? $this->storePublicImage($request->file('gambar'))
             : null;
 
         Menu::create($validated);
@@ -89,7 +91,7 @@ class MenuController extends Controller
         $oldImage = $menu->gambar;
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('menus', 'public');
+            $validated['gambar'] = $this->storePublicImage($request->file('gambar'));
         } else {
             unset($validated['gambar']);
         }
@@ -97,7 +99,7 @@ class MenuController extends Controller
         $menu->update($validated);
 
         if (isset($validated['gambar']) && $oldImage) {
-            Storage::disk('public')->delete($oldImage);
+            $this->deletePublicImage($oldImage);
         }
 
         return redirect()->route('admin.menus.edit', $menu)
@@ -110,7 +112,7 @@ class MenuController extends Controller
         $menu->delete();
 
         if ($image) {
-            Storage::disk('public')->delete($image);
+            $this->deletePublicImage($image);
         }
 
         return redirect()->route('admin.menus.index')
@@ -152,5 +154,34 @@ class MenuController extends Controller
             'gambar.mimes' => 'Format gambar harus JPG, JPEG, atau PNG.',
             'gambar.max' => 'Ukuran gambar maksimal 2 MB.',
         ];
+    }
+
+    private function storePublicImage(UploadedFile $file): string
+    {
+        $path = $file->store('menus', 'public');
+        $publicPath = public_path('storage/'.$path);
+        $directory = dirname($publicPath);
+
+        if (!is_dir($directory) && !mkdir($directory, 0775, true) && !is_dir($directory)) {
+            Storage::disk('public')->delete($path);
+            throw new RuntimeException('Tidak dapat membuat direktori gambar publik.');
+        }
+
+        if (file_put_contents($publicPath, Storage::disk('public')->get($path)) === false) {
+            Storage::disk('public')->delete($path);
+            throw new RuntimeException('Tidak dapat menyalin gambar ke direktori publik.');
+        }
+
+        return $path;
+    }
+
+    private function deletePublicImage(string $path): void
+    {
+        Storage::disk('public')->delete($path);
+
+        $publicPath = public_path('storage/'.$path);
+        if (is_file($publicPath) && !unlink($publicPath)) {
+            throw new RuntimeException('Tidak dapat menghapus gambar publik.');
+        }
     }
 }
