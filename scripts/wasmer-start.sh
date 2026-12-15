@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+php artisan migrate --force --no-interaction
+exec php -S 0.0.0.0:8080 -t public
