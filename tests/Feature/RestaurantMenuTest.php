@@ -241,7 +241,8 @@ class RestaurantMenuTest extends TestCase
         $menu = Menu::where('nama_menu', 'Puding Cokelat')->firstOrFail();
         $oldImage = $menu->gambar;
         Storage::disk('public')->assertExists($oldImage);
-        $this->get(route('menus.public.index'))->assertSee(asset('storage/'.$oldImage));
+        $this->get(route('menus.public.index'))->assertSee(route('menu.image', ['path' => $oldImage]));
+        $this->get(route('menu.image', ['path' => $oldImage]))->assertOk();
 
         $this->put(route('admin.menus.update', $menu), [
             'nama_menu' => 'Puding Cokelat',

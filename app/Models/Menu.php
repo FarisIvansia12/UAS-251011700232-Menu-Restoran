@@ -26,7 +26,7 @@ class Menu extends Model
     public function photoUrl(): string
     {
         if ($this->gambar) {
-            return asset('storage/'.$this->gambar);
+            return route('menu.image', ['path' => $this->gambar]);
         }
 
         $photosByName = [
