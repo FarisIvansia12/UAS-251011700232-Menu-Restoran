@@ -92,6 +92,9 @@ class RestaurantMenuTest extends TestCase
             'password' => 'secret123',
         ])->assertRedirect(route('admin.menus.index'));
 
+        $this->get(route('login'))
+            ->assertRedirect(route('admin.menus.index'));
+
         $this->get(route('admin.menus.index'))
             ->assertOk()
             ->assertSee('vendor/jquery/jquery-3.7.1.min.js')
