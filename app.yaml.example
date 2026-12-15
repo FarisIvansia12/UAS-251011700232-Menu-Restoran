@@ -1,0 +1,29 @@
+# Copy this file to app.yaml, then replace the owner and app name.
+kind: wasmer.io/App.v0
+owner: your-wasmer-owner
+name: your-app-name
+package: .
+
+debug: false
+
+scaling:
+  mode: single_concurrency
+
+capabilities:
+  database:
+    engine: mysql
+
+volumes:
+  - name: storage
+    mount: /app/storage
+
+health_checks:
+  - http:
+      method: get
+      path: /up
+      interval: 30s
+      timeout: 10s
+      unhealthy_threshold: 2
+      healthy_threshold: 1
+      expected_status_codes:
+        - 200

@@ -100,7 +100,7 @@ class MenuController extends Controller
             Storage::disk('public')->delete($oldImage);
         }
 
-        return redirect()->route('admin.menus.index')
+        return redirect()->route('admin.menus.edit', $menu)
             ->with('success', 'Data menu berhasil diperbarui.');
     }
 

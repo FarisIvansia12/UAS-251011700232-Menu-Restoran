@@ -188,7 +188,7 @@ class RestaurantMenuTest extends TestCase
             'kategori' => 'Makanan',
             'harga' => '35000',
             'deskripsi' => 'Porsi spesial.',
-        ])->assertRedirect(route('admin.menus.index'))
+        ])->assertRedirect(route('admin.menus.edit', $menu))
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('menus', ['id_menu' => $menu->id_menu, 'nama_menu' => 'Soto Ayam Spesial']);
@@ -222,7 +222,7 @@ class RestaurantMenuTest extends TestCase
             'kategori' => 'Dessert',
             'harga' => '17000',
             'gambar' => UploadedFile::fake()->image('puding-baru.png'),
-        ])->assertRedirect(route('admin.menus.index'));
+        ])->assertRedirect(route('admin.menus.edit', $menu));
 
         $menu->refresh();
         Storage::disk('public')->assertMissing($oldImage);
