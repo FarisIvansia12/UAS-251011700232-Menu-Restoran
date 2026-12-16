@@ -2,6 +2,14 @@
 
 set -euo pipefail
 
+mkdir -p \
+    storage/framework/cache/data \
+    storage/framework/sessions \
+    storage/framework/testing \
+    storage/framework/views \
+    storage/logs \
+    bootstrap/cache
+
 php artisan migrate --force --no-interaction
 php artisan db:seed --force --no-interaction
 rm -rf public/storage
