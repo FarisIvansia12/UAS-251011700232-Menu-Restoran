@@ -24,18 +24,21 @@ class RestaurantMenuTest extends TestCase
             ->assertSee('class="nav-link active"', false)
             ->assertSee('>Beranda</a>', false)
             ->assertSee(route('menus.public.index'))
-            ->assertSee(route('story'))
+            ->assertSee(route('profile'))
             ->assertDontSee('home-table')
             ->assertDontSee(asset('images/food/nasi-goreng.jpg'))
             ->assertDontSee('images.unsplash.com');
 
-        $this->get(route('story'))
+        $this->get(route('profile'))
             ->assertOk()
-            ->assertSee('Yang sederhana')
+            ->assertSee('Masakan Nusantara')
             ->assertSee(asset('images/food/ayam-bakar.jpg'))
             ->assertSee(asset('images/food/dessert.jpg'))
             ->assertSee(route('home'))
             ->assertSee(route('menus.public.index'));
+
+        $this->get(route('story'))
+            ->assertRedirect(route('profile'));
 
         $this->get(route('menus.public.index'))
             ->assertOk()

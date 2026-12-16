@@ -21,7 +21,7 @@
             <div class="collapse navbar-collapse" id="mainNavbar">
                 <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
                     <a class="nav-link {{ request()->routeIs('home') ? 'active' : '' }}" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Beranda</a>
-                    <a class="nav-link {{ request()->routeIs('story') ? 'active' : '' }}" href="{{ route('story') }}" @if (request()->routeIs('story')) aria-current="page" @endif>Cerita</a>
+                    <a class="nav-link {{ request()->routeIs('profile') ? 'active' : '' }}" href="{{ route('profile') }}" @if (request()->routeIs('profile')) aria-current="page" @endif>Profil</a>
                     <a class="nav-link {{ request()->routeIs('menus.public.*') ? 'active' : '' }}" href="{{ route('menus.public.index') }}" @if (request()->routeIs('menus.public.*')) aria-current="page" @endif>Menu</a>
                     <a class="btn btn-dark btn-sm px-3" href="{{ route('login') }}">Masuk Admin</a>
                 </div>

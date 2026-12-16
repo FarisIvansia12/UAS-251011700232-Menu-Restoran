@@ -12,7 +12,7 @@
             <p class="home-lead">Nasi hangat, lauk berempah, dan meja yang cukup panjang untuk semua. Masakan yang akrab, dimasak dengan waktu dan perhatian.</p>
             <div class="home-actions">
                 <a class="home-button" href="{{ route('menus.public.index') }}">Lihat menu <span aria-hidden="true">↗</span></a>
-                <a class="home-story-link" href="{{ route('story') }}">Kenali dapurnya <span aria-hidden="true">↗</span></a>
+                <a class="home-story-link" href="{{ route('profile') }}">Kenali dapurnya <span aria-hidden="true">↗</span></a>
             </div>
             <div class="home-note"><span>MASAKAN NUSANTARA</span><span>DIBUAT UNTUK DIBAGI</span></div>
         </div>

@@ -1,16 +1,16 @@
 @extends('layouts.public')
 
-@section('title', 'Cerita dari Dapur')
+@section('title', 'Profil Restoran')
 @section('body-class', 'home-body')
 
 @section('content')
 <section class="story-page-intro">
     <div class="container story-page-grid">
         <div class="story-page-copy">
-            <p class="home-kicker"><span></span> CERITA DARI DAPUR · 01</p>
-            <h1>Yang sederhana,<br><em>dibuat sungguh-sungguh.</em></h1>
-            <p>Kami percaya makan enak tidak perlu banyak gaya. Cukup bahan yang baik, bumbu yang pas, dan hidangan yang datang selagi hangat.</p>
-            <p>Dari nasi yang baru matang sampai lauk panggang yang dibumbui perlahan, semuanya dibuat untuk satu hal: bikin orang betah duduk lebih lama di meja.</p>
+            <p class="home-kicker"><span></span> PROFIL MENU RASA · 01</p>
+            <h1>Masakan Nusantara,<br><em>disajikan dari hati.</em></h1>
+            <p>Menu Rasa adalah tempat makan yang menghadirkan hidangan Nusantara dengan rasa akrab, bahan segar, dan penyajian yang hangat.</p>
+            <p>Kami mengutamakan rasa yang konsisten dan suasana yang nyaman, baik untuk makan bersama keluarga, teman, maupun menikmati hidangan favorit sendiri.</p>
             <div class="home-actions">
                 <a class="home-button" href="{{ route('menus.public.index') }}">Jelajahi menu <span aria-hidden="true">↗</span></a>
                 <a class="home-story-link" href="{{ route('home') }}">Kembali ke beranda <span aria-hidden="true">↗</span></a>

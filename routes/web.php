@@ -5,7 +5,8 @@ use App\Http\Controllers\MenuController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'public.home')->name('home');
-Route::view('/cerita', 'public.story')->name('story');
+Route::view('/profil', 'public.profile')->name('profile');
+Route::redirect('/cerita', '/profil', 301)->name('story');
 Route::get('/menu', [MenuController::class, 'publicIndex'])->name('menus.public.index');
 Route::get('/menu/{menu}', [MenuController::class, 'publicShow'])->name('menus.public.show');
 
