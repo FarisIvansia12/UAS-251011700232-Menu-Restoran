@@ -1,0 +1,28 @@
+kind: wasmer.io/App.v0
+owner: FarisIvansia12
+name: uas-251011700232-menu-restoran
+package: .
+
+debug: false
+
+scaling:
+  mode: single_concurrency
+
+capabilities:
+  database:
+    engine: mysql
+
+volumes:
+  - name: storage
+    mount: /app/storage
+
+health_checks:
+  - http:
+      method: get
+      path: /up
+      interval: 30s
+      timeout: 10s
+      unhealthy_threshold: 2
+      healthy_threshold: 1
+      expected_status_codes:
+        - 200
